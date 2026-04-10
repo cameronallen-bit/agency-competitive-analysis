@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avoya Travel — Competitive Landscape Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #3c4b55;
+    --accent: #cf5736;
+    --light: #f0f4f7;
+    --white: #ffffff;
+    --text: #2a353d;
+    --muted: #6b7b87;
+    --border: #d4dde3;
+    --green: #3a8a5c;
+    --yellow: #c49a2a;
+    --red: #b94040;
+    --accent-light: rgba(207,87,54,0.08);
+    --dark-light: rgba(60,75,85,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--light); color: var(--text); min-height: 100vh; }
+
+  .header { background: var(--dark); color: #fff; padding: 32px 28px 20px; position: relative; overflow: hidden; }
+  .header-pattern { position: absolute; top: 0; right: 0; width: 300px; height: 100%; background: linear-gradient(135deg, transparent 40%, rgba(207,87,54,0.13) 60%, rgba(207,87,54,0.07) 100%); pointer-events: none; }
+  .header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; position: relative; z-index: 1; }
+  .header .subtitle { font-size: 13px; color: #a0b0bc; margin-top: 4px; position: relative; z-index: 1; }
+
+  .tab-bar { display: flex; gap: 0; border-bottom: 2px solid var(--border); background: #fff; padding: 0 20px; overflow-x: auto; }
+  .tab-btn { padding: 14px 20px; font-size: 13px; font-weight: 500; color: var(--muted); border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.15s; background: none; font-family: inherit; }
+  .tab-btn.active { font-weight: 700; color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-content { display: none; padding: 20px; }
+  .tab-content.active { display: block; }
+
+  .card { background: #fff; border-radius: 10px; border: 1px solid var(--border); padding: 20px; margin-bottom: 16px; }
+  .section-title { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .section-title .icon-accent { color: var(--accent); }
+  .section-title .icon-green { color: var(--green); }
+  .section-title .icon-red { color: var(--red); }
+  .section-title .icon-yellow { color: var(--yellow); }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat-card { text-align: center; padding: 16px; }
+  .stat-value { font-size: 24px; font-weight: 800; color: var(--dark); }
+  .stat-value.highlight { color: var(--accent); }
+  .stat-label { font-size: 12px; font-weight: 700; color: var(--dark); margin-top: 4px; }
+  .stat-sub { font-size: 11px; color: var(--muted); }
+
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .comp-card { padding: 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s; border: 1.5px solid var(--border); background: #fff; }
+  .comp-card:hover { border-color: rgba(207,87,54,0.5); background: var(--accent-light); }
+  .comp-card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .comp-card-name { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .comp-card-sub { font-size: 11px; color: var(--muted); }
+  .comp-card-stats { display: flex; gap: 16px; margin-top: 10px; font-size: 11px; }
+  .comp-card-strength { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  .conf-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+
+  .dot-bar { display: flex; gap: 3px; flex-shrink: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.filled-accent { background: var(--accent); }
+  .dot.filled-dark { background: var(--dark); }
+  .dot.empty { background: var(--border); }
+
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+
+  .model-bar-container { display: flex; gap: 20px; flex-wrap: wrap; }
+  .model-bar-item { display: flex; align-items: center; gap: 8px; }
+  .model-bar { height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; background: var(--accent); min-width: 32px; }
+
+  /* Matrix tab */
+  .controls { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+  .controls input, .controls select { padding: 8px 12px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; outline: none; }
+  .controls select { background: #fff; }
+  .controls .info { font-size: 11px; color: var(--muted); }
+
+  .matrix-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .matrix-table th { padding: 10px 8px; text-align: left; font-weight: 700; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid var(--border); cursor: pointer; white-space: nowrap; background: none; font-family: inherit; }
+  .matrix-table td { padding: 10px 8px; border-bottom: 1px solid rgba(212,221,227,0.25); vertical-align: top; }
+  .matrix-table tbody tr { cursor: pointer; transition: background 0.15s; }
+  .matrix-table tbody tr:hover { background: var(--dark-light); }
+  .matrix-table tbody tr.selected { background: var(--dark-light); }
+  .sort-icon { margin-left: 4px; font-size: 10px; opacity: 0.3; }
+  .sort-icon.active { opacity: 1; }
+
+  .detail-panel { margin-top: 16px; border-left: 4px solid var(--dark); }
+  .detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .detail-close { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--muted); padding: 4px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; font-size: 12px; line-height: 1.6; }
+  .detail-label { font-weight: 700; color: var(--dark); margin-bottom: 4px; margin-top: 12px; }
+  .detail-label:first-child { margin-top: 0; }
+
+  /* Economics */
+  .comm-bar-row { display: flex; align-items: center; height: 30px; }
+  .comm-label { width: 150px; flex-shrink: 0; font-weight: 600; font-size: 11px; text-align: right; padding-right: 12px; white-space: nowrap; }
+  .comm-label.avoya { font-weight: 800; color: var(--accent); }
+  .comm-track { flex: 1; position: relative; height: 20px; background: var(--light); border-radius: 3px; }
+  .comm-fill { position: absolute; height: 100%; border-radius: 3px; opacity: 0.65; background: var(--dark); }
+  .comm-fill.avoya { opacity: 1; background: var(--accent); }
+  .comm-range { width: 80px; flex-shrink: 0; text-align: right; font-size: 11px; font-weight: 700; padding-left: 8px; }
+  .comm-range.avoya { color: var(--accent); }
+  .comm-axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; color: var(--muted); padding-right: 88px; margin-left: 150px; }
+
+  .econ-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .econ-grid { grid-template-columns: 1fr; } }
+
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 11px; }
+  .bar-name { width: 110px; flex-shrink: 0; text-align: right; font-weight: 500; }
+  .bar-name.avoya { font-weight: 800; color: var(--accent); }
+  .bar-track { flex: 1; position: relative; height: 14px; }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--dark); opacity: 0.5; }
+  .bar-fill.avoya { background: var(--accent); opacity: 1; }
+  .bar-value { width: 75px; font-size: 11px; font-weight: 600; text-align: right; }
+  .bar-value.avoya { color: var(--accent); }
+
+  .score-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11px; }
+  .score-name { width: 110px; flex-shrink: 0; text-align: right; font-weight: 500; }
+  .score-name.avoya { font-weight: 800; color: var(--accent); }
+  .score-label { color: var(--muted); font-size: 10px; }
+
+  .leads-tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 800px) { .leads-tech-grid { grid-template-columns: 1fr; } }
+
+  /* Takeaways */
+  .takeaway-item { padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+  .takeaway-item:nth-child(odd) { background: var(--dark-light); }
+  .takeaway-item:nth-child(even) { background: var(--accent-light); }
+  .takeaway-title { font-weight: 700; font-size: 14px; color: var(--dark); margin-bottom: 6px; }
+  .takeaway-body { font-size: 13px; line-height: 1.7; }
+
+  .methodology { font-size: 12px; line-height: 1.7; }
+  .methodology p { margin: 0 0 10px; }
+
+  .gaps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+  @media (max-width: 800px) { .gaps-grid { grid-template-columns: 1fr; } }
+  .gap-header { font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .gap-item { padding: 4px 0; display: flex; gap: 8px; }
+  .gap-item .bullet { color: var(--yellow); flex-shrink: 0; }
+  .gap-specific { font-size: 11px; }
+
+  .next-steps { margin-top: 12px; padding: 12px; background: var(--dark-light); border-radius: 6px; }
+  .next-steps-title { font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .next-steps-body { font-size: 12px; line-height: 1.6; }
+
+  .advantages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .advantages-grid { grid-template-columns: 1fr; } }
+  .adv-item { padding: 4px 0; display: flex; gap: 8px; font-size: 12px; line-height: 1.7; }
+  .adv-check { color: var(--green); flex-shrink: 0; }
+  .adv-warn { color: var(--red); flex-shrink: 0; }
+
+  .footer { text-align: center; padding: 20px 0 32px; font-size: 11px; color: var(--muted); }
+  .table-wrap { padding: 0; overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-pattern"></div>
+  <h1>Avoya Travel — Competitive Landscape Analysis</h1>
+  <div class="subtitle">Master Comparison Dashboard · 14 Competitors Analyzed · April 2026</div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="overview">Executive Overview</button>
+  <button class="tab-btn" data-tab="matrix">Comparison Matrix</button>
+  <button class="tab-btn" data-tab="economics">Agent Economics</button>
+  <button class="tab-btn" data-tab="takeaways">Key Takeaways</button>
+</div>
+
+<div id="overview" class="tab-content active"></div>
+<div id="matrix" class="tab-content"></div>
+<div id="economics" class="tab-content"></div>
+<div id="takeaways" class="tab-content"></div>
+
+<div class="footer">Confidential — Prepared for Avoya Travel Leadership · Research conducted April 2026 · Data subject to change</div>
+
+<script>
+/* ═══ DATA ═══ */
+const avoya = {
+  name:"Avoya Travel",isAvoya:true,type:"Host / Platform",hq:"Fort Lauderdale, FL",owner:"Certares Management",founded:"1960s",agents:"2,600+",agentNum:2600,sales:"~$350M est.",salesNum:350,consortium:"Travel Leaders Network",commissionRange:"30–100%",commStart:80,commTop:100,commNotes:"80/20 own clients; 30/70 Live Leads; Elite 100 → 100%",startupFee:"$495",startupNum:495,monthlyFee:"$79/mo",monthlyNum:79,totalYear1:"~$1,443",year1Num:1443,eo:"Not included (~$250–500/yr)",eoIncluded:false,leads:"Yes — Live Leads™ (245K+/yr, patented)",leadsScore:5,techScore:5,techNotes:"Agent Power™ (proprietary OS), CRM, booking engines, AI enhancements",training:"TAEC certification, ongoing, 30+ annual events",contract:"1 year, non-exclusive",bbb:"A+",reviews:"414+ HAR reviews, Supernova Award 6+ yrs",reviewSentiment:"Polarized",keyStrength:"Live Leads demand generation at scale",keyWeakness:"70/30 lead split; client ownership on leads",confidence:"High",powerListRank:"Not ranked"
+};
+
+const competitors = [
+  {name:"Nexion Travel Group",type:"Host Agency",hq:"New York, NY",owner:"Internova Travel Group",founded:"2015 (Internova heritage: decades)",agents:"~6,000–6,400",agentNum:6200,sales:"~$770M",salesNum:770,consortium:"Travel Leaders Network",commissionRange:"70–100%",commStart:70,commTop:100,commNotes:"5 tiers: Nexion 70 ($0/mo) → Nexion 80 ($15/mo) → Nexion 90 ($39/mo) → Nexion 90 Plus ($159/mo) → Nexion 100 ($395/mo); agents can switch plans with 30-day notice",startupFee:"$199",startupNum:199,monthlyFee:"$0–$395/mo",monthlyNum:0,totalYear1:"$199–$4,939",year1Num:667,eo:"Ambiguous — HAR says included, FyndTravel says no; likely master policy coverage under Nexion accreditation but agents recommended to obtain own",eoIncluded:null,leads:"Yes — Agent Profiler on TLN, consumer website leads; lead program costs not publicly disclosed",leadsScore:3,techScore:4,techNotes:"Internova suite, ClientBase CRM, GDS access (Sabre/Travelport), SNAP! booking, Agent Profiler, pinSIGHT hotel portal; AI tools via Internova (availability to Nexion agents specifically is Medium confidence)",training:"NEXstart ($1,900 full / $790 Lite), CoNexion annual conference, TLN University, Travel Leaders of Tomorrow program ($80M+ grad sales)",contract:"Month-to-month (all plans); $199 one-time activation; no minimum sales requirements",bbb:"A+",reviews:"860+ reviews across HAR, FindAHost, Trustpilot, BBB, Glassdoor; consistently positive agent sentiment",reviewSentiment:"Positive",keyStrength:"Plan flexibility (5 experienced tiers + 2 new-to-industry); Internova enterprise scale; month-to-month",keyWeakness:"No Virtuoso/Signature access limits luxury positioning; E&O insurance ambiguity",confidence:"High",powerListRank:"Via Internova (#7)"},
+  {name:"Outside Agents",type:"Host Agency",hq:"Jacksonville, FL",owner:"Privately held (Chad Burt & Steve Muraca)",founded:"1992",agents:"11,000+",agentNum:11000,sales:"~$1B (gross bookings)",salesNum:1000,consortium:"Travel Leaders Network",commissionRange:"80–95%",commStart:80,commTop:95,commNotes:"80% base → 90% at $10K rolling 12-mo commissions → 95% at $40K; $25 min company retention per booking; 100% on personal travel minus $25 fee; published in IC agreement Section 3.1",startupFee:"$0",startupNum:0,monthlyFee:"$26–$46/mo",monthlyNum:26,totalYear1:"$312–$552",year1Num:312,eo:"Included — $1M E&O policy in both plans at no additional charge",eoIncluded:true,leads:"Minimal — HAR profile lists 'Lead Program: Yes' but practically agent self-generated; no structured lead distribution",leadsScore:1,techScore:5,techNotes:"MyAgentGenie CRM (proprietary), MAGgie™ AI (ChatGPT-4o, NYT/NBC covered), custom websites with booking engines, Fraud Protection Program ($500/incident — industry first), 20 Magellan Awards",training:"500+ online courses, Kick Start Business 101 (in-person Jacksonville), mentoring (Unlimited plan), niche specialization tracks",contract:"At-will, indefinite; either party may terminate with 10-day written notice; no non-compete; agent owns all client data (downloadable for 30 days post-termination)",bbb:"A+",reviews:"Strong positive across HAR; TLN Golden Legacy Award (2025 — highest single honor); CLIA Cruise Professionals of the Year winners",reviewSentiment:"Positive",keyStrength:"$0 startup + 95% top split + AI-first tech; strongest fee-to-value ratio in market",keyWeakness:"No lead generation program; can overwhelm new-to-industry agents",confidence:"High",powerListRank:"Not ranked"},
+  {name:"Travel Planners Intl (TPI)",type:"Host Agency",hq:"New York, NY",owner:"Privately held (Gagliano family, 38 yrs family-owned)",founded:"1988",agents:"~5,800–6,000",agentNum:5900,sales:"~$625–650M",salesNum:637,consortium:"Signature Travel Network",commissionRange:"70–100%",commStart:70,commTop:100,commNotes:"Agent-choice model (no volume gates for standard tiers): 70% at $40/mo ('Side-Hustle'), 80% at $50/mo ('Noncommittal'), 90% at $60/mo ('In It to Win It'); 100% requires $500K+ sales (fee undisclosed). Comm paid biweekly; Platinum agents ($75K+ earned) get weekly pay",startupFee:"$0 (per official site; discrepancy: some sources cite $0–$459)",startupNum:0,monthlyFee:"$40–$60/mo",monthlyNum:40,totalYear1:"$480–$720",year1Num:480,eo:"Included per HAR profile; specific coverage limits, provider, and deductible not publicly disclosed",eoIncluded:true,leads:"Limited — paid lead program confirmed by HAR but details and pricing not publicly available",leadsScore:2,techScore:3,techNotes:"TPI Connect portal, Travefy (itineraries), Tern AI trip planning, Signature Travel Network tools; no proprietary CRM or booking engine identified",training:"TPA accreditation program, webinars, annual summit, Advisors on the Rise ($350K+), Platinum ($75K+ earned), Diamond (top 20 agencies)",contract:"Not publicly disclosed; non-compete, termination provisions, and pending commission handling are key intelligence gaps",bbb:"A+ (not accredited)",reviews:"430+ HAR reviews; strong satisfaction; West Coast support hours (ET business hours) a recurring concern; Glassdoor reveals HQ culture issues (not IC-related)",reviewSentiment:"Positive",keyStrength:"Agent-choice commission (no volume gates); Signature Travel Network consortium (luxury access); 38-year family heritage",keyWeakness:"West Coast support gap; add-on fee opacity; 100% tier fee undisclosed",confidence:"Medium-High",powerListRank:"#28 (2025)"},
+  {name:"Dream Vacations",type:"Franchise",hq:"Fort Lauderdale, FL",owner:"World Travel Holdings (Brad & Jeff Tolkin, Co-Chairmen/Co-CEOs)",founded:"1992 (CruiseOne); 2016 rebrand",agents:"2,300+ franchise owners",agentNum:2300,sales:"$2.22B (all WTH brands)",salesNum:2220,consortium:"Travel Leaders Network",commissionRange:"100% (minus 1.5–3% royalty)",commStart:97,commTop:100,commNotes:"Franchise owners keep 100% of commissions; franchisor earns via 1.5–3% royalty on annual commissionable sales (tiered, lower at higher volume) + 3% on travel insurance commissions. Sub-agent advisors earn 60/40 split ($39/mo + $495 onboarding). Weekly commission payments",startupFee:"$10,500 (franchise fee; veteran 30% off; community heroes 20% off; experienced pros up to 95% off)",startupNum:10500,monthlyFee:"$0 (royalty-based, not monthly fees)",monthlyNum:0,totalYear1:"$2,590–$20,970 (FDD Item 7)",year1Num:10500,eo:"Facilitated through franchise — HAR confirms included; FDD lists $150–$1,000 under insurance/legal; specific coverage limits not publicly disclosed",eoIncluded:true,leads:"Strong — WTH invests $4M/year in fully funded promotions; 5,000+ exclusive blocked-group cruise sailings annually; consumer website with booking engine",leadsScore:4,techScore:3,techNotes:"Cruise Control/My Cruise Control (proprietary CRM & booking); consumer-facing website with live booking engine; Glassdoor reviews consistently criticize tech as 'horribly outdated' UI",training:"82 hrs initial training + 1,500+ hrs on-demand; dedicated Business Development Manager; annual National Conference; CLIA/ASTA certifications included",contract:"5 years; no exclusive territory; renewal at franchisor's discretion; approved suppliers only; absentee ownership not allowed; non-compete provisions exist but specifics not publicly disclosed",bbb:"Not found for franchise entity",reviews:"Glassdoor 4.5/5 (58–61 reviews, 88% recommend); HAR reviews strongly positive for franchise owners; advisor-level reviews note cruise-centric training gaps for land travel",reviewSentiment:"Positive",keyStrength:"#1 franchise rank (Entrepreneur, 5 consecutive yrs); military/veteran focus (35%+ of owners, 66 free franchises awarded); WTH buying power as nation's largest cruise seller",keyWeakness:"High upfront cost ($10.5K+); 5-yr commitment; outdated technology UI; WTH sales not breakable to Dream Vacations alone; no exclusive territories",confidence:"Medium-High",powerListRank:"#16 (2025, all WTH)"},
+  {name:"Cruise Planners",type:"Franchise",hq:"Coral Springs, FL",owner:"Privately held (Michelle Fee, CEO/Founder; Vicky Garcia, COO/Co-Owner)",founded:"1994",agents:"3,000+ franchise owners",agentNum:3000,sales:"$1.23B",salesNum:1230,consortium:"CLIA Premier Agency (no traditional buying group consortium)",commissionRange:"~79–100% effective",commStart:79,commTop:100,commNotes:"100% of supplier commissions minus royalty: 3% under $500K → 2% at $500K → 1% at $750K → 0% at $1M+. Effective split at 3% tier ≈ 79%. Additional 1% advertising fund contribution (not prominently disclosed). Unapproved supplier royalty up to 10%",startupFee:"$695–$10,995 (tiered by experience: Seasoned $695, RET $3,995, SETI $6,995, New $10,995; veteran discount $6,995; promo rate $8,995 as of 2026)",startupNum:10995,monthlyFee:"~$70/mo admin service fee",monthlyNum:70,totalYear1:"$1,945–$20,505 (FDD Item 7)",year1Num:11835,eo:"Included year 1 for one person; ~$180/person/year thereafter; required through company",eoIncluded:true,leads:"Moderate — HomePort marketing system, consumer website, direct mail engine; no structured per-agent lead distribution comparable to Avoya",leadsScore:3,techScore:4,techNotes:"CP Maxx (booking engine), mobile app, AI-powered tools, VAX VacationAccess, automated marketing suite; technology included in franchise fee at no additional charge",training:"Boot Camp immersive training, ongoing virtual education, regional workshops, annual convention, STAR University",contract:"3 years initial; no exclusive territory; non-compete in FDD state addenda; post-termination commission forfeiture clause (commissions held 6+ months); litigation only in Florida; up to 35% franchise fee refund at CP's discretion on voluntary exit",bbb:"A+",reviews:"99% satisfaction per Franchise Business Review; Entrepreneur #1 travel franchise 18 consecutive yrs; candid review platforms reveal concerns about upfront cost vs. ROI and commission-only income model",reviewSentiment:"Mixed-Positive",keyStrength:"Declining royalty to 0% at $1M (unmatched); #1 travel franchise ranking 18 yrs; women-owned; full-service despite 'Cruise' name",keyWeakness:"High upfront cost (up to $10,995); 3-yr lock-in; 1% ad fund not prominently disclosed; no exclusive territories; post-termination commission forfeiture",confidence:"High",powerListRank:"#23 (est.)"},
+  {name:"KHM Travel Group",type:"Host Agency",hq:"Fort Wayne, IN",owner:"Privately held",founded:"2005",agents:"~5,000–5,900",agentNum:5450,sales:"~$300–350M",salesNum:325,consortium:"Travel Leaders Network",commissionRange:"80–100%",commStart:80,commTop:100,commNotes:"80% base → 90% at $5,000 in paid commissions per calendar year (resets Jan 1, threshold ≈ $35K–$50K in sales). Experienced agents may start at 90%+. 100% program available for qualified experienced agents (details not publicly disclosed). Weekly Friday payouts via direct deposit",startupFee:"$50–$149 (annual plan $50; monthly plan $149)",startupNum:149,monthlyFee:"$64.95/mo (or $649/yr ≈ $54/mo)",monthlyNum:65,totalYear1:"$699–$929",year1Num:699,eo:"Included — $2,000,000 E&O policy at no additional cost (bundled in membership fee)",eoIncluded:true,leads:"No formal lead program — agents expected to build own client base; Marketing Hub provides tools but no centralized lead distribution",leadsScore:1,techScore:3,techNotes:"myTravelCRM (proprietary), MyTravelAgentPortal (LMS + Marketing Hub), Travel Agent Connection website, commission automation system (launched Jan 2025, linked 10K+ bookings, recovered $3.3M in missed commissions); no GDS access; Travefy at 25% discount",training:"200+ online courses (MyTravelAgentPortal), Boot Camp, Crystal Conference, Destination Success events, one-on-one coaching; separate registration/travel costs for live events",contract:"12-month initial commitment (both plans); auto-renews; $200 early termination fee within first 12 months; cancellation any time after 12 months with written notice",bbb:"A+ (accredited since 2010)",reviews:"430+ HAR reviews; ASTA Host Agency of the Year (2017); TLN Chairman's Elite Award and Host Agency Member of the Year; CLIA Premier Agency; overwhelmingly positive sentiment around support and training",reviewSentiment:"Positive",keyStrength:"Low $5K threshold to 90% split; $2M E&O included; weekly pay; commission automation system; strong community",keyWeakness:"No formal lead program; no GDS access limits airline/corporate business; limited luxury positioning",confidence:"High",powerListRank:"Not ranked"},
+  {name:"WorldVia Travel Group",type:"Host Agency",hq:"Atlanta, GA",owner:"Privately held (CEO Jason Block — son of TAI founder, former TLN VP)",founded:"2018 (acquired Travel Quest Network; rebranded from TQN to WorldVia in 2024)",agents:"~3,250–5,000+",agentNum:4125,sales:"$319.8M",salesNum:320,consortium:"Travel Leaders Network (President's Circle) + Tzell Travel Group affiliate",commissionRange:"70–97%",commStart:70,commTop:97,commNotes:"4 plans: Individual 70% ($9/mo), Growth 90% ($29/mo), Team 90% ($79/mo), Enterprise 90–97% ($299/mo, requires $2M+ ticketed sales). Air bookings via TRIO at 50% split; GDS air up to 80%. Weekly Friday payouts. Commissions paid out after agent departure for bookings made during membership",startupFee:"$99 (Individual/Growth/Team) or $199 (Enterprise)",startupNum:99,monthlyFee:"$9–$299/mo",monthlyNum:9,totalYear1:"$207–$3,787",year1Num:207,eo:"Included — $2,000,000 E&O policy with $5,000 deductible in all plans; recommends Berkshire Hathaway Travel Protection for individual coverage",eoIncluded:true,leads:"SEO-driven advisor profiles on worldvia.com (2,000+ profiles); TLN lead generation via travelleaders.com; no structured lead distribution comparable to Avoya",leadsScore:2,techScore:5,techNotes:"WorldVia PRO Suite (CRM, Trips Manager, Proposal Builder, Commission Manager), AIVIA AI platform (agentic capabilities in development), TRIO booking (Sabre partnership, launched 2025), Sites website builder (Duda), Email+ marketing automation, Content Creator v2 — 12 Travel Weekly Magellan Awards in 2 years",training:"WORLD annual conference, Roadshows, Forums, Navigators, Accelerators, Immersions, Discoveries, CORE program; Foundations curriculum",contract:"Month-to-month all plans; downgrades limited to once per 12 months; no apparent non-compete (inferred from marketing, not confirmed from contract text); client ownership retained by agent",bbb:"A+",reviews:"327 HAR reviews; Glassdoor 3.5–3.8/5 (24 reviews); TLN Agency of Excellence (7 consecutive yrs), Host Agency of Year (3 consecutive yrs, 2022–24), inaugural Trailblazer Award (2025)",reviewSentiment:"Mixed-Positive",keyStrength:"Best-in-class proprietary tech (12 Magellan Awards); $9/mo entry; post-departure commission payout; month-to-month",keyWeakness:"Agent count discrepancy (3,250 HAR vs. 5,000+ press — suggests retention question); no structured lead program; Power List rank declined #42→#51 despite 45% sales growth",confidence:"High",powerListRank:"#51 (2025)"},
+  {name:"Oasis Travel Network",type:"Host Agency",hq:"Boca Raton, FL",owner:"Privately held (Lee Smolinski, founder/owner; parent: Smart Travel Group, est. 1987)",founded:"2009",agents:"~1,200",agentNum:1200,sales:"~$265–300M",salesNum:283,consortium:"Signature Travel Network",commissionRange:"65–100%",commStart:65,commTop:100,commNotes:"Build-A-Plan model (replaced Basic/Elite/Platinum in May 2020): 65% ($0/mo) → 75% ($29/mo) → 80% ($39–49/mo) → 85% ($39/mo) → 90% ($49–69/mo) → 100% (by inquiry only). All plan fees can be waived based on preferred-supplier booking volume. 95% of bookings flow through preferred suppliers",startupFee:"$0–$100 (varies by plan)",startupNum:50,monthlyFee:"$0–$69/mo (waivable on volume)",monthlyNum:0,totalYear1:"$0–$928",year1Num:464,eo:"Conflicting data — HAR profile says 'Included'; OTN FAQ says 'We highly recommend that you purchase E&O coverage' (implying NOT included). VP of Insurance Operations on staff suggests group program exists. Requires direct verification",eoIncluded:null,leads:"No structured lead distribution program identified; agents build own client base",leadsScore:1,techScore:3,techNotes:"Commission Control, CRM, agent intranet; add-on website hosting (~$29/mo); Axus itinerary builder (add-on); CRM Plus with ClientBase Online (add-on); Signature Travel Network tools",training:"New2Travel/OTN Academy (formerly $3,495; current pricing unclear), Signature University, FAM trips/Educational Journeys, annual conference",contract:"Not publicly disclosed — contract length, termination clauses, non-compete provisions all unknown",bbb:"A+",reviews:"CLIA Hall of Fame Agency of the Year (2025); ASTA Host Agency of the Year (2020 & 2021); Sandals Top Growth Award (2025); Travel Weekly Power List #53",reviewSentiment:"Positive",keyStrength:"First host to offer 100% commissions; Signature Travel Network (luxury access); fee waivers reward preferred-supplier loyalty",keyWeakness:"E&O insurance ambiguity; small network (~1,200); limited proprietary tech; add-on pricing opaque; contract terms undisclosed",confidence:"Medium-High",powerListRank:"#53 (2025)"},
+  {name:"Travel Edge",type:"Hybrid Host",hq:"Toronto, ON, Canada",owner:"Range Group (Kensington Tours parent ecosystem)",founded:"2002",agents:"~900 ICs",agentNum:900,sales:"$500–850M est. (conflicting; Travel Weekly's $634M most credible)",salesNum:634,consortium:"Ensemble (lost Virtuoso membership in 2021)",commissionRange:"70–95%",commStart:70,commTop:95,commNotes:"Named revenue tiers: Venture/Small Biz ~70% → Professional ~80–85% → President's Club ~90% → Chairman's Circle ~95%. Exact breakpoints are estimates. Transitioning advisors receive credit for past production (e.g., $400–600K past revenue → 90% from first sale). Monthly commission payments. Advisors keep 100% of planning fees",startupFee:"$299 (experienced advisors); $2,999 (Venture/new-to-business, or $299/mo × 12)",startupNum:299,monthlyFee:"Not publicly disclosed for experienced advisors (HAR shows dash, not $0)",monthlyNum:0,totalYear1:"$299+ (experienced; full cost structure opaque)",year1Num:299,eo:"Included for all advisors",eoIncluded:true,leads:"No formal IC lead program — in-house designers route to employees, not ICs; HAR lead program field is blank",leadsScore:1,techScore:4,techNotes:"ADX platform (proprietary, extensively documented), Air Connect (24/7 air desk with no-debit-memo guarantee), ClientBase CRM, ClientSites (website program), Kensington Tours integration",training:"100+ hrs online, Knowledge Trips (luxury destinations), quarterly business reviews, mentor program (Venture), specialist certifications",contract:"Not publicly disclosed — contract length, termination, non-compete, and fee details for experienced advisors all require direct inquiry",bbb:"Not BBB accredited",reviews:"HAR reviews very positive for IC advisors; Glassdoor reviews notably negative for HQ employees (stark divergence). Outstanding IC satisfaction coexists with poor internal culture scores",reviewSentiment:"Divergent (IC positive / HQ negative)",keyStrength:"Luxury positioning; ADX technology platform; Kensington Tours/Range Group ecosystem; $299 startup for experienced advisors",keyWeakness:"Lost Virtuoso in 2021 (major luxury credibility gap); no lead gen for ICs; fee opacity; Ensemble lacks Virtuoso's luxury cachet",confidence:"Medium-High",powerListRank:"#39 (2025 est.)"},
+  {name:"Fora Travel",type:"Host / Platform",hq:"New York, NY",owner:"VC-backed — $78.5M raised (Forerunner, Thrive Capital, Insight Partners)",founded:"2021",agents:"7,000+ actively booking monthly",agentNum:7000,sales:"$1.8B cumulative; $50M/week logged (2026)",salesNum:600,consortium:"Virtuoso",commissionRange:"70–80%",commStart:70,commTop:80,commNotes:"70/30 base split → 80/20 at $300K in commissionable travel per calendar year (resets annually). Experienced advisors with documented $300K+ book may start at 80/20. Fora takes 5% processing fee on advisor planning fees. Invitation-only Fora X tier (~120 advisors, $500K+) and Centum tier may have additional enhancements (not publicly disclosed). Biweekly payments — Fora pays before receiving supplier payment",startupFee:"$0",startupNum:0,monthlyFee:"$299/yr (~$25/mo) or $99/quarter",monthlyNum:25,totalYear1:"$299 (annual) or $396 (quarterly)",year1Num:299,eo:"Included in subscription — US claims only; coverage amounts and carrier not publicly disclosed; UK/international gaps documented",eoIncluded:true,leads:"Moderate — client matching via fora.travel consumer site ($1M/week claimed); Fora-generated leads cannot be taken on departure (per agent reports, unverified against IC agreement)",leadsScore:3,techScore:5,techNotes:"Proprietary Advisor Portal: 175K+ hotel search, bookable quotes, price-drop monitoring (unique), itinerary builder, The Vault (secure CC storage), commission tracking. Sidekick AI. Acquired Legends AI (Aug 2025). Tablet Hotels exclusive partnership",training:"800+ on-demand lessons, 20–25 live sessions/week, cohort learning, Virtuoso Travel Academy (1,700+ courses at Pro level), local chapters, annual Live Forum",contract:"Month-to-month; 14-day money-back guarantee; pending commission handling at departure not publicly documented; non-compete/non-solicit terms not publicly disclosed",bbb:"A+ (accredited since Aug 2024; 6 complaints in 3 yrs)",reviews:"116 HAR reviews, Supernova Award 2025; Glassdoor 4.1/5; Trustpilot 4.0/5 (70 reviews); Fast Company Most Innovative (2023, 2025); 24 advisors on CNT 2025 Specialists list. Criticism: 70/30 split, client acquisition difficulty, support responsiveness",reviewSentiment:"Strong-Positive",keyStrength:"Modern tech + Virtuoso + $78.5M VC; 97% new-to-industry (market expansion, not poaching); fastest-growing host in history",keyWeakness:"70/30 split (lowest top-tier in landscape); support growing pains; profitability unknown; international compliance gaps",confidence:"Medium-High",powerListRank:"Not yet ranked"},
+  {name:"Incentive Connection Travel",type:"Host Agency",hq:"Phoenix, AZ",owner:"Family-owned (Siamon family; 33 years continuous operation)",founded:"1992",agents:"~300–500",agentNum:400,sales:"~$50M",salesNum:50,consortium:"Travel Leaders Network (Presidents Circle)",commissionRange:"70–80%",commStart:70,commTop:80,commNotes:"70% base → 80% at $250K annual sales. Override commissions included in agent split. 125+ preferred suppliers + 60+ airline commission agreements. Travel insurance commissions up to 38%. Biweekly payments. No minimum bookings required",startupFee:"$195 (sometimes waived promotionally)",startupNum:195,monthlyFee:"$0",monthlyNum:0,totalYear1:"$390 ($195 startup + $195 annual)",year1Num:390,eo:"Unknown — carrier, coverage limits, deductible all undisclosed; highest-priority gap",eoIncluded:null,leads:"Confirmed by HAR but mechanism poorly documented; volume/quality unknown",leadsScore:2,techScore:2,techNotes:"TLN tools, Sabre GDS optional ($25/mo, free at 100+ bookings/mo); no proprietary CRM, AI, or booking engine identified",training:"One-on-one family mentoring, supplier webinars, FAM trips",contract:"Not publicly disclosed; historical 'no fees ever' claim contradicted by current $195 fee structure (policy change 2019–2025)",bbb:"A+",reviews:"73 HAR reviews; exceptionally high satisfaction; personal service praised consistently",reviewSentiment:"Very Positive",keyStrength:"33-yr family operation; personal support; no monthly fees; client ownership explicit",keyWeakness:"Small scale (~400 agents); limited technology; E&O unknown; fee history discrepancy",confidence:"Medium",powerListRank:"Not ranked"},
+  {name:"Dugan's Travels",type:"Host Agency",hq:"Bremerton, WA",owner:"Jennifer Dugan (100% woman-owned)",founded:"1997",agents:"~300–350 (intentionally capped under 400)",agentNum:325,sales:"~$28–30M",salesNum:29,consortium:"Travel Leaders Network (President's Circle)",commissionRange:"70–90%",commStart:70,commTop:90,commNotes:"Education-based tiers: 70% entry → 75% (6 mo, courses) → 80% (12 mo, courses) → 85% (2 yrs, requires DU attendance) → 90% (5 yrs + Five Star + DU). Service fees at 95%. In-person DU attendance requirement caps agents at 80% if unable to attend — most common criticism",startupFee:"$350 (all-in first year incl. annual fee + E&O rider)",startupNum:350,monthlyFee:"$0 ($300–$360 annual renewal)",monthlyNum:0,totalYear1:"$350",year1Num:350,eo:"Included — Gulf Underwriters, $1M policy, $5K deductible; $50/yr rider at renewal (waived with own $1M policy)",eoIncluded:true,leads:"No formal lead program",leadsScore:0,techScore:2,techNotes:"AgentMate CRM, Travefy, VAX, Centrav; no GDS, no AI, no mobile app",training:"MyDuOnline LMS, Dugan's University (in-person), Success Program for New Advisors; education is centerpiece and most praised element",contract:"Annual renewal based on engagement (not just tenure); US residents only",bbb:"A+",reviews:"151 HAR reviews; overwhelmingly positive; multiple agents with 7–15+ year tenure; only 4 trade media mentions found",reviewSentiment:"Very Positive",keyStrength:"Education-first culture; ultra-low cost ($350/yr); 27-year community; TLN President's Circle despite small size",keyWeakness:"Scale cap (400); no tech/AI/GDS; no leads; DU requirement can cap commission at 80%",confidence:"High",powerListRank:"Not eligible (<$100M)"},
+  {name:"CruiseBros (Cruise Brothers)",type:"Host Agency",hq:"Waltham, MA",owner:"Joseph Giampietro (family-owned)",founded:"2003 (Cruising Free host division ~2010)",agents:"~500–700 est.",agentNum:600,sales:"$191.5M (2024)",salesNum:192,consortium:"Travel Leaders Network; CLIA Diamond Agency (top ~30 of 13,000+)",commissionRange:"50–70%",commStart:50,commTop:70,commNotes:"50/50 starting → up to 70% negotiable at volume (no published tier schedule). Payment AFTER travel completion — significant negative vs. competitors paying at final payment. Weekly payments. $350 avg commission per cabin at 50% = $175 to agent",startupFee:"$0",startupNum:0,monthlyFee:"$0",monthlyNum:0,totalYear1:"$0",year1Num:0,eo:"Included ($1M+ policy)",eoIncluded:true,leads:"No — agents self-generate; group block inventory is primary value-add",leadsScore:0,techScore:2,techNotes:"CBAgentTools dashboard, group cruise inventory access; no CRM, AI, or modern marketing platform",training:"CLIA Diamond training, supplier webinars; no formal onboarding documented",contract:"IC agreement — specific terms (length, termination, non-compete, client ownership) not publicly available",bbb:"A+",reviews:"50+ HAR reviews; positive but stale (mostly 2017)",reviewSentiment:"Positive (stale data)",keyStrength:"Zero cost/zero barrier; CLIA Diamond; group cruise inventory; revenue grew $3M→$85M+ (2010–2023)",keyWeakness:"50% starting split (lowest); post-travel payment; no CRM/modern tech; cruise-only; stale reviews",confidence:"Medium",powerListRank:"#62 (2025)"},
+  {name:"Cruise.com",type:"Host Agency",hq:"Fairfax, VA",owner:"Omega World Travel (Gloria Bohan; $1.8B+ parent; TravTech $56M sister co.)",founded:"~2002 (host division)",agents:"~375",agentNum:375,sales:"~$100M (single-source, self-reported)",salesNum:100,consortium:"N/A (Omega proprietary supplier relationships)",commissionRange:"70–100%",commStart:70,commTop:100,commNotes:"4 tiers: Cert 70% ($99/yr), Classic 85% ($24–34/mo), Gold 90% ($34–48/mo + $149 setup), Platinum 100% ($75–99/mo + $149 setup or $799/yr). Gold/Platinum have per-booking fees: $10 (≤$600) / $25 (>$600). 12-month contracts all tiers. Sub-affiliates $10/mo",startupFee:"$0–$149",startupNum:149,monthlyFee:"$0–$99/mo (or $99/yr entry; $799/yr Platinum)",monthlyNum:0,totalYear1:"$99–$1,337",year1Num:718,eo:"Conflicting — HAR may indicate included; Cruise.com website silent. Requires verification",eoIncluded:null,leads:"Moderate — cruise.com domain SEO advantage; Group Advantage Program (group rates on thousands of departures); in-house tour department",leadsScore:3,techScore:4,techNotes:"TravTech CruiseBase suite ($56M revenue sister co.), Agent Booking Engine, Agent Booking Center, reporting suite",training:"Cruise Professional Certification, CLIA courses",contract:"12-month contracts all tiers; $99 cert fee non-refundable on voluntary exit; specific termination/non-compete terms not available",bbb:"A+ (via Omega)",reviews:"All reviews from 2017 — current satisfaction impossible to assess; most significant review gap among all competitors",reviewSentiment:"Unknown (stale data)",keyStrength:"TravTech proprietary tech; cruise.com domain (unreplicable SEO); Group Advantage inventory; Omega institutional backing",keyWeakness:"Per-booking fees dilute 100% appeal; stale reviews; small network; Classic tier includes ads on agent sites; no GDS",confidence:"Medium",powerListRank:"Via Omega (#20)"}
+];
+
+/* ═══ HELPERS ═══ */
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function confBadgeHTML(level) {
+  const c = level==="High"?"#3a8a5c":level==="Medium-High"?"#5a9e6f":level==="Medium"?"#c49a2a":"#b94040";
+  return `<span class="conf-badge" style="color:${c};background:${c}18">${esc(level)}</span>`;
+}
+
+function dotBarHTML(value, max, colorClass) {
+  max = max || 5; colorClass = colorClass || 'filled-accent';
+  let h = '<div class="dot-bar">';
+  for (let i = 0; i < max; i++) h += `<div class="dot ${i < value ? colorClass : 'empty'}"></div>`;
+  return h + '</div>';
+}
+
+function pillHTML(text, bg, fg) { return `<span class="pill" style="background:${bg};color:${fg}">${esc(text)}</span>`; }
+
+function typePill(type) {
+  if (type==="Franchise") return pillHTML(type,"#e8d5ff","#6b3fa0");
+  if (type.includes("Platform")) return pillHTML(type,"rgba(207,87,54,0.08)","#cf5736");
+  if (type==="Hybrid Host") return pillHTML(type,"#d5edff","#2a6ba0");
+  return pillHTML(type,"rgba(60,75,85,0.06)","#3c4b55");
+}
+
+function sentimentColor(s) {
+  if (!s) return "#6b7b87";
+  if (s.includes("Very Positive")||s.includes("Strong")) return "#3a8a5c";
+  if (s.includes("Positive")) return "#5a9e6f";
+  if (s.includes("Mixed")) return "#c49a2a";
+  if (s.includes("Polarized")||s.includes("Divergent")) return "#cf5736";
+  return "#6b7b87";
+}
+
+const leadsLabels = ["None","Minimal","Limited","Moderate","Strong","Industry-Leading"];
+const techLabels = ["None","Basic","Basic+","Standard","Advanced","Best-in-Class"];
+function leadsLabel(s) { return leadsLabels[s]||"N/A"; }
+function techLabel(s) { return techLabels[s]||"N/A"; }
+
+/* ═══ STATE ═══ */
+let activeTab = "overview";
+let sortField = "agentNum";
+let sortDir = "desc";
+let selectedComp = null;
+let filterType = "All";
+let searchTerm = "";
+
+function getFiltered() {
+  let list = competitors.slice();
+  if (filterType !== "All") list = list.filter(c => c.type.includes(filterType));
+  if (searchTerm) list = list.filter(c => c.name.toLowerCase().includes(searchTerm.toLowerCase()));
+  list.sort((a, b) => {
+    const av = a[sortField], bv = b[sortField];
+    if (typeof av === "number") return sortDir==="asc" ? av-bv : bv-av;
+    return sortDir==="asc" ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+  });
+  return list;
+}
+
+/* ═══ TABS ═══ */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById(activeTab).classList.add('active');
+    render();
+  });
+});
+
+/* ═══ RENDER ═══ */
+function render() {
+  if (activeTab === "overview") renderOverview();
+  else if (activeTab === "matrix") renderMatrix();
+  else if (activeTab === "economics") renderEconomics();
+  else if (activeTab === "takeaways") renderTakeaways();
+}
+
+function renderOverview() {
+  const el = document.getElementById('overview');
+  const totalAgents = competitors.reduce((s,c) => s+c.agentNum, 0);
+  const avgStart = Math.round(competitors.reduce((s,c) => s+c.commStart, 0) / competitors.length);
+  const avgTop = Math.round(competitors.reduce((s,c) => s+c.commTop, 0) / competitors.length);
+  const tln = competitors.filter(c => c.consortium.includes("Travel Leaders")).length;
+
+  const stats = [
+    {label:"Competitors Analyzed",value:"14",sub:"host agencies, franchises & platforms",hl:true},
+    {label:"Combined Competitor Network",value:totalAgents.toLocaleString()+"+",sub:"independent agents/owners"},
+    {label:"Avg. Commission Range",value:`${avgStart}–${avgTop}%`,sub:"starting to top tier"},
+    {label:"TLN Affiliated",value:`${tln} of 14`,sub:"Travel Leaders Network"},
+  ];
+
+  const types = [
+    {type:"Host Agency",count:competitors.filter(c=>c.type==="Host Agency").length},
+    {type:"Franchise",count:competitors.filter(c=>c.type==="Franchise").length},
+    {type:"Host / Platform",count:competitors.filter(c=>c.type==="Host / Platform").length},
+    {type:"Hybrid Host",count:competitors.filter(c=>c.type==="Hybrid Host").length},
+  ].filter(t=>t.count>0);
+
+  el.innerHTML = `
+    <div class="stats-grid">${stats.map((m,i) => `
+      <div class="card stat-card">
+        <div class="stat-value${m.hl?' highlight':''}">${m.value}</div>
+        <div class="stat-label">${m.label}</div>
+        <div class="stat-sub">${m.sub}</div>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="icon-accent">◆</span> Competitive Landscape at a Glance</div>
+      <div class="comp-grid">${competitors.map(c => `
+        <div class="comp-card" data-name="${esc(c.name)}">
+          <div class="comp-card-header">
+            <div>
+              <div class="comp-card-name">${esc(c.name)}</div>
+              <div class="comp-card-sub">${esc(c.type)} · ${esc(c.agents)}</div>
+            </div>
+            ${confBadgeHTML(c.confidence)}
+          </div>
+          <div class="comp-card-stats">
+            <div><span style="color:var(--muted)">Comm:</span> <strong>${esc(c.commissionRange)}</strong></div>
+            <div><span style="color:var(--muted)">Mo Fee:</span> <strong>${esc(c.monthlyFee)}</strong></div>
+          </div>
+          <div class="comp-card-strength"><strong style="color:var(--green)">↑</strong> ${esc(c.keyStrength)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="icon-accent">◆</span> Model Type Distribution (14 Competitors)</div>
+      <div class="model-bar-container">${types.map(t => `
+        <div class="model-bar-item">
+          <div class="model-bar" style="width:${Math.max(t.count*32,32)}px">${t.count}</div>
+          <span style="font-size:12px">${esc(t.type)}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+
+  el.querySelectorAll('.comp-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const name = card.dataset.name;
+      selectedComp = competitors.find(c => c.name === name);
+      document.querySelector('[data-tab="matrix"]').click();
+    });
+  });
+}
+
+function renderMatrix() {
+  const el = document.getElementById('matrix');
+  const filtered = getFiltered();
+
+  const cols = [
+    {key:"name",label:"Competitor"},{key:"type",label:"Type"},{key:"agentNum",label:"Agents"},
+    {key:"salesNum",label:"Sales ($M)"},{key:"consortium",label:"Consortium"},{key:"commStart",label:"Comm. Start"},
+    {key:"commTop",label:"Comm. Top"},{key:"monthlyNum",label:"Mo. Fee"},{key:"year1Num",label:"Yr 1 Cost"},
+    {key:"leadsScore",label:"Leads"},{key:"techScore",label:"Tech"},
+  ];
+
+  el.innerHTML = `
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search competitors..." value="${esc(searchTerm)}" style="width:200px">
+      <select id="filterSelect">
+        <option value="All"${filterType==="All"?" selected":""}>All Types</option>
+        <option value="Host Agency"${filterType==="Host Agency"?" selected":""}>Host Agency</option>
+        <option value="Franchise"${filterType==="Franchise"?" selected":""}>Franchise</option>
+        <option value="Platform"${filterType==="Platform"?" selected":""}>Host / Platform</option>
+        <option value="Hybrid"${filterType==="Hybrid"?" selected":""}>Hybrid</option>
+      </select>
+      <span class="info">${filtered.length} of 14 competitors · Click headers to sort · Click row for detail</span>
+    </div>
+    <div class="card table-wrap" style="padding:0">
+      <table class="matrix-table">
+        <thead><tr>${cols.map(col => {
+          const active = sortField===col.key;
+          return `<th data-sort="${col.key}">${esc(col.label)}<span class="sort-icon${active?' active':''}">${sortDir==="asc"?"▲":"▼"}</span></th>`;
+        }).join('')}</tr></thead>
+        <tbody>${filtered.map(c => {
+          const sel = selectedComp && selectedComp.name===c.name;
+          return `<tr class="${sel?'selected':''}" data-name="${esc(c.name)}">
+            <td style="font-weight:700;color:var(--dark);white-space:nowrap">${esc(c.name)}</td>
+            <td>${typePill(c.type)}</td>
+            <td style="font-weight:600">${c.agentNum.toLocaleString()}</td>
+            <td>$${c.salesNum}</td>
+            <td style="font-size:11px">${esc(c.consortium)}</td>
+            <td style="font-weight:600">${c.commStart}%</td>
+            <td style="font-weight:700;color:${c.commTop>=100?'var(--green)':'var(--dark)'}">${c.commTop}%</td>
+            <td>${esc(c.monthlyFee)}</td>
+            <td>${esc(c.totalYear1)}</td>
+            <td>${dotBarHTML(c.leadsScore)}</td>
+            <td>${dotBarHTML(c.techScore, 5, 'filled-dark')}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    <div id="detailPanel"></div>`;
+
+  // Events
+  document.getElementById('searchInput').addEventListener('input', e => { searchTerm = e.target.value; renderMatrix(); });
+  document.getElementById('filterSelect').addEventListener('change', e => { filterType = e.target.value; renderMatrix(); });
+  el.querySelectorAll('th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const f = th.dataset.sort;
+      if (sortField===f) sortDir = sortDir==="asc"?"desc":"asc"; else { sortField=f; sortDir="desc"; }
+      renderMatrix();
+    });
+  });
+  el.querySelectorAll('tbody tr').forEach(row => {
+    row.addEventListener('click', () => {
+      const name = row.dataset.name;
+      if (selectedComp && selectedComp.name===name) selectedComp=null;
+      else selectedComp = competitors.find(c=>c.name===name);
+      renderMatrix();
+    });
+  });
+
+  if (selectedComp) renderDetail();
+}
+
+function renderDetail() {
+  const c = selectedComp;
+  const sc = sentimentColor(c.reviewSentiment);
+  document.getElementById('detailPanel').innerHTML = `
+    <div class="card detail-panel">
+      <div class="detail-header">
+        <div>
+          <div style="font-size:18px;font-weight:800;color:var(--dark)">${esc(c.name)}</div>
+          <div style="font-size:12px;color:var(--muted)">${esc(c.type)} · ${esc(c.hq)} · Est. ${esc(c.founded)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Owner: ${esc(c.owner)}</div>
+        </div>
+        <button class="detail-close" id="closeDetail">✕</button>
+      </div>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-label" style="margin-top:0">Commission Details</div>
+          <div>${esc(c.commNotes)}</div>
+          <div class="detail-label">Fee Structure</div>
+          <div>Startup: ${esc(c.startupFee)}</div>
+          <div>Monthly: ${esc(c.monthlyFee)}</div>
+          <div>Est. Year 1 total: ${esc(c.totalYear1)}</div>
+          <div class="detail-label">E&O Insurance</div>
+          <div>${esc(c.eo)}</div>
+          <div class="detail-label">Contract Terms</div>
+          <div>${esc(c.contract)}</div>
+        </div>
+        <div>
+          <div class="detail-label" style="margin-top:0">Technology & Tools</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">${dotBarHTML(c.techScore,5,'filled-dark')}<span class="score-label">${techLabel(c.techScore)}</span></div>
+          <div>${esc(c.techNotes)}</div>
+          <div class="detail-label">Lead Generation</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">${dotBarHTML(c.leadsScore)}<span class="score-label">${leadsLabel(c.leadsScore)}</span></div>
+          <div>${esc(c.leads)}</div>
+          <div class="detail-label">Training & Education</div>
+          <div>${esc(c.training)}</div>
+        </div>
+        <div>
+          <div class="detail-label" style="margin-top:0">Reviews & Reputation</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            ${pillHTML(c.reviewSentiment, sc+"18", sc)}
+            ${c.bbb ? `<span style="font-size:11px;color:var(--muted)">BBB: ${esc(c.bbb)}</span>` : ''}
+          </div>
+          <div>${esc(c.reviews)}</div>
+          <div class="detail-label">Key Strength</div>
+          <div style="color:var(--green)">${esc(c.keyStrength)}</div>
+          <div class="detail-label">Key Vulnerability</div>
+          <div style="color:var(--red)">${esc(c.keyWeakness)}</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+            <span style="font-weight:700;color:var(--dark)">Data Confidence:</span>${confBadgeHTML(c.confidence)}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('closeDetail').addEventListener('click', e => { e.stopPropagation(); selectedComp=null; renderMatrix(); });
+}
+
+function renderEconomics() {
+  const el = document.getElementById('economics');
+  const allWithAvoya = [avoya, ...competitors];
+  const commSorted = [...allWithAvoya].sort((a,b) => b.commTop - a.commTop || b.commStart - a.commStart);
+  const yr1Sorted = [...allWithAvoya].sort((a,b) => a.year1Num - b.year1Num).filter(c => c.year1Num < 5000);
+  const maxYr1 = Math.max(...yr1Sorted.map(c => c.year1Num));
+  const leadsSorted = [...allWithAvoya].sort((a,b) => b.leadsScore - a.leadsScore);
+  const techSorted = [...allWithAvoya].sort((a,b) => b.techScore - a.techScore);
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="section-title"><span class="icon-accent">◆</span> Commission Split Range by Competitor</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:16px">Bars show the range from starting split to maximum achievable split. Avoya shown in orange for reference.</div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        ${commSorted.map(c => {
+          const isAv = c.isAvoya;
+          return `<div class="comm-bar-row">
+            <div class="comm-label${isAv?' avoya':''}" style="color:${isAv?'var(--accent)':'var(--dark)'}">${esc(c.name)}</div>
+            <div class="comm-track">
+              <div class="comm-fill${isAv?' avoya':''}" style="left:${c.commStart}%;width:${Math.max(c.commTop-c.commStart,0.8)}%"></div>
+            </div>
+            <div class="comm-range${isAv?' avoya':''}" style="color:${isAv?'var(--accent)':'var(--dark)'}">${c.commStart}–${c.commTop}%</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="comm-axis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    </div>
+
+    <div class="econ-grid">
+      <div class="card">
+        <div class="section-title"><span class="icon-accent">◆</span> Est. Year 1 Total Cost (Host Agency Models)</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Franchise models excluded (Dream Vacations $2.6K–$21K; Cruise Planners $1.9K–$20.5K initial investment)</div>
+        ${yr1Sorted.map(c => {
+          const isAv = c.isAvoya;
+          const pct = Math.max(Math.min((c.year1Num/maxYr1)*100,100),1);
+          return `<div class="bar-row">
+            <div class="bar-name${isAv?' avoya':''}">${esc(c.name)}</div>
+            <div class="bar-track"><div class="bar-fill${isAv?' avoya':''}" style="width:${pct}%"></div></div>
+            <div class="bar-value${isAv?' avoya':''}">${esc(c.totalYear1)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span class="icon-accent">◆</span> E&O Insurance Inclusion</div>
+        ${allWithAvoya.map(c => {
+          const isAv = c.isAvoya;
+          let bg, fg, txt;
+          if (c.eoIncluded===true) { bg="#3a8a5c18"; fg="#3a8a5c"; txt="✓ Included"; }
+          else if (c.eoIncluded===false) { bg="#b9404018"; fg="#b94040"; txt="✗ Not Included"; }
+          else { bg="#c49a2a18"; fg="#c49a2a"; txt="⚠ Unclear / Conflicting"; }
+          return `<div class="bar-row">
+            <div class="bar-name${isAv?' avoya':''}">${esc(c.name)}</div>
+            <span class="pill" style="background:${bg};color:${fg};font-size:10px">${txt}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="icon-accent">◆</span> Lead Generation & Technology Scores (vs. Avoya Benchmark)</div>
+      <div class="leads-tech-grid">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--dark);margin-bottom:8px">Lead Generation Capability</div>
+          ${leadsSorted.map(c => {
+            const isAv = c.isAvoya;
+            return `<div class="score-row">
+              <div class="score-name${isAv?' avoya':''}">${esc(c.name)}</div>
+              ${dotBarHTML(c.leadsScore)}<span class="score-label">${leadsLabel(c.leadsScore)}</span>
+            </div>`;
+          }).join('')}
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--dark);margin-bottom:8px">Technology Sophistication</div>
+          ${techSorted.map(c => {
+            const isAv = c.isAvoya;
+            return `<div class="score-row">
+              <div class="score-name${isAv?' avoya':''}">${esc(c.name)}</div>
+              ${dotBarHTML(c.techScore, 5, 'filled-dark')}<span class="score-label">${techLabel(c.techScore)}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderTakeaways() {
+  const el = document.getElementById('takeaways');
+  const takeaways = [
+    {title:"1. Avoya's Live Leads Program Remains Unmatched — But Under Pressure",body:"No competitor replicates Avoya's 245,000+ annual lead distribution at scale. Dream Vacations invests $4M/year in corporate marketing and Fora generates $1M/week in bookings through its platform, but neither offers a patented, algorithm-matched, exclusive lead delivery system. However, the 70/30 split remains the single most cited agent complaint across all review platforms. The Premier Commission Program (up to 65% higher Live Leads splits) is the right strategic response — execution and communication will determine whether it stems attrition to competitors offering 80–95% on agent-sourced business."},
+    {title:"2. The Technology Arms Race is Intensifying",body:"Three competitors now match or exceed Avoya's technology sophistication: Fora ($78.5M VC investment, Legends AI acquisition, proprietary portal with 175K+ hotels), Outside Agents (MAGgie AI powered by ChatGPT-4o, 20 Magellan Awards), and WorldVia (AIVIA AI platform with agentic capabilities in development, TRIO booking engine, 12 Magellan Awards in 2 years). Agent Power remains competitive, but Avoya should watch Fora's price-drop monitoring, WorldVia's agentic AI capabilities, and Outside Agents' fraud protection program as features that could become agent expectations."},
+    {title:"3. Commission Splits Have Compressed Upward Industry-Wide",body:"The competitive floor has risen to 80% starting splits across most major hosts (Outside Agents, KHM, Nexion 80 plan, Avoya own-client split). Six competitors now offer paths to 100% commissions: Nexion ($395/mo), Oasis (by inquiry), Cruise.com (Platinum tier), Cruise Planners (at $1M+ volume), KHM (experienced agent program), and Avoya's Elite 100. Avoya's 80/20 on personal clients is now table-stakes, not a differentiator. The value proposition must increasingly center on what accompanies the split — leads, technology, and support."},
+    {title:"4. Travel Leaders Network Dominance Creates Both Opportunity and Risk",body:"Nine of fourteen analyzed competitors affiliate with TLN, including Avoya. This shared consortium membership means agents can switch hosts while retaining the same preferred supplier relationships and commission tiers — reducing switching costs. The Certares ownership connection (Avoya → Certares → Internova → TLN) creates strategic alignment but also means competitive differentiation cannot rely on consortium benefits alone. TPI (Signature Travel Network) and Fora (Virtuoso) hold alternative consortium positions that attract luxury-focused agents Avoya cannot currently serve."},
+    {title:"5. Fora Represents a Structural Disruption, Not Just a New Competitor",body:"Fora's 7,000+ advisors in under 4 years, $78.5M VC backing, Virtuoso access, and 97% new-to-industry advisor base represent a fundamentally different competitive model. They are expanding the total addressable market of travel advisors rather than competing for existing agents. The risk: as Fora advisors mature (700+ already at $100K+ annually) and seek better commission splits than the 70/30 base, they become recruitable. The opportunity: Fora's split is the lowest top-tier in the landscape — experienced Fora graduates are natural migration candidates for Avoya's higher splits and lead program."},
+    {title:"6. Franchise Models Offer Different Value but Target Different Agents",body:"Dream Vacations (#1 franchise, $10.5K entry, 5-yr term) and Cruise Planners (#1 travel franchise 18 years, $695–$11K entry, declining royalty to 0% at $1M+) compete for a fundamentally different agent profile — those willing to invest upfront for brand ownership, franchise infrastructure, and corporate marketing ($4M/yr from WTH). However, franchise owners who underperform or outgrow their system may be recruitable, particularly if Avoya emphasizes its lower ongoing costs, non-exclusive model, and direct lead generation."},
+    {title:"7. Key Competitive Vulnerabilities to Exploit",body:"Outside Agents: No lead generation (11,000 agents building their own books — perfect recruits for Avoya's Live Leads). KHM: No GDS access limits airline/corporate business. Travel Edge: Lost Virtuoso in 2021, creating a luxury credibility gap. WorldVia: Agent count discrepancy (3,250 vs. 5,000+) suggests retention challenges. Cruise Brothers: 50% starting split and post-travel payment timing are agent pain points. Oasis: E&O insurance ambiguity is a trust issue in recruitment. Fora: Customer support infrastructure hasn't scaled with 7K+ advisors; profitability remains unknown."},
+    {title:"8. Contract Terms Favor Agent Mobility — Avoya's Non-Exclusive Model is an Asset",body:"The industry trend is toward agent-friendly contracts: Outside Agents offers at-will termination with 10 days' notice and full client data ownership; Nexion and WorldVia offer month-to-month; Fora is month-to-month with data portability. Avoya's non-exclusive, 1-year term is competitive. The key contract battleground is client ownership — Avoya's retention of Live Leads clients is the most restrictive policy among hosts that provide leads, and the most frequently cited concern in agent reviews. Competitors that allow agents to take their client lists (Outside Agents, ICT, WorldVia) use this as a direct recruitment lever."},
+  ];
+
+  const universalGaps = [
+    "Non-compete & non-solicitation contract language — only Outside Agents publishes its full IC agreement; all others require signing or direct inquiry",
+    "Supplier override sharing mechanics — how consortium-level overrides and volume bonuses flow to individual agents is proprietary for every competitor",
+    "Exact termination procedures and pending commission handling — what happens to commissions in the pipeline when an agent departs is rarely documented publicly",
+    "Actual agent attrition/churn rates — no competitor publicly discloses retention metrics; only inferred from agent count discrepancies over time",
+    "Agent income distributions — beyond Cruise Planners' FDD Item 19 (~$200K avg revenue per location), no competitor discloses median or average agent earnings",
+  ];
+  const specificGaps = [
+    "TPI: 100% tier monthly fee; E&O coverage specifics; paid lead program details and pricing; full add-on service pricing",
+    "Nexion: E&O insurance status (HAR and FyndTravel contradict); non-compete provisions; lead program costs",
+    "Travel Edge: Monthly fees for experienced advisors; full contract terms; Virtuoso replacement strategy",
+    "Oasis: E&O inclusion (HAR vs. own FAQ contradict); 100% commission plan fee; contract terms entirely undisclosed",
+    "ICT: E&O carrier and coverage; lead gen mechanism; contract provisions; all highest-priority gaps for this competitor",
+    "CruiseBros: Commission tier schedule; contract terms including non-compete and client ownership; E&O details; current satisfaction (reviews stale since 2017)",
+    "Cruise.com: E&O inclusion; current satisfaction (reviews stale since 2017); overrides; growth data entirely absent",
+    "Fora: IC agreement terms; Fora X / Centum enhancements; E&O coverage amounts; path to profitability with $78.5M VC invested",
+  ];
+  const advantages = [
+    "Live Leads program — patented, 245K+/yr, unmatched scale in the industry",
+    "Agent Power proprietary OS — integrated CRM, booking, accounting, commission tracking",
+    "Weekly commission payments with Instant Commission™ option",
+    "Elite 100 path to 100% commission for top producers ($50K departed commission threshold)",
+    "7-day support with 1:7 staff-to-agency ratio (industry-leading density)",
+    "60+ year brand track record (longest heritage among analyzed competitors)",
+    "Certares institutional capital and strategic TLN synergy through Internova",
+    "Non-exclusive model allows agent flexibility",
+    "Premier Commission Program (2025) — up to 65% higher Live Leads splits",
+    "85% of new affiliates are new-to-industry — strong career-changer pipeline",
+  ];
+  const vulnerabilities = [
+    "70/30 Live Leads split — most-cited agent complaint across HAR, FindAHost, and trade media",
+    "Client ownership on leads — agents cannot take Avoya-sourced clients (or referrals) on departure",
+    "E&O not included — 10 of 14 competitors bundle E&O at no additional cost",
+    "$79/mo ongoing cost above Outside Agents ($26), WorldVia ($9), Dugan's ($0), KHM ($65), ICT ($0)",
+    "80/20 personal-client split is now table-stakes — matched or exceeded by most competitors",
+    "2025 leadership turnover (3 CEO changes) introduces strategic uncertainty",
+    "No Virtuoso or Signature consortium access — limits luxury-focused agent recruitment vs. Fora, TPI, Oasis",
+    "US-only restriction limits growth vs. Fora (92 countries) and Travel Edge (Canada-based)",
+  ];
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="section-title"><span class="icon-accent">◆</span> Strategic Key Takeaways for Leadership</div>
+      <div style="display:flex;flex-direction:column;gap:16px;font-size:13px;line-height:1.7">
+        ${takeaways.map(t => `<div class="takeaway-item"><div class="takeaway-title">${esc(t.title)}</div><div class="takeaway-body">${esc(t.body)}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="icon-accent">◆</span> Research Methodology & Source Assessment</div>
+      <div class="methodology">
+        <p>This analysis synthesized data from 14 individual competitor deep-dive research sessions conducted across April 2026. Each competitor was researched independently in a dedicated conversation to ensure depth and accuracy, following the structured framework covering all 18+ competitive dimensions outlined in the project scope.</p>
+        <p><strong>Primary sources prioritized:</strong> Official company websites (agent recruitment/join pages and FAQ sections were the most valuable), Franchise Disclosure Documents for Dream Vacations and Cruise Planners (via Entrepreneur.com, VettedBiz, Franchise Grade, PlainFranchise.com), and published IC agreements (Outside Agents' contract is publicly available and was the most transparent primary source encountered).</p>
+        <p><strong>Industry-specific review platforms:</strong> Host Agency Reviews (hostagencyreviews.com) was the single most valuable cross-competitor data source — providing standardized profiles, agent review volumes, and annual awards data. FindAHostTravelAgency.com provided supplementary profile data, though some listings appear dated or self-reported.</p>
+        <p><strong>Industry publications:</strong> Travel Weekly (Power List data, editorial coverage), TravelPulse, Travel Market Report, TravelAge West, Travel Research Online, and Insider Travel Report were used for independent verification. Trade publications were particularly valuable for network size, sales volume, and consortium affiliation confirmation.</p>
+        <p><strong>Supplementary sources:</strong> BBB profiles (accreditation and complaint data), Glassdoor and Indeed (employee/contractor sentiment), LinkedIn (company size and leadership verification), PitchBook and Crunchbase (ownership and funding data for Fora and WorldVia), Florida Division of Corporations and other state filings.</p>
+        <p><strong>Data confidence ratings:</strong> <strong>High</strong> = confirmed across 3+ independent primary sources with no conflicting information. <strong>Medium-High</strong> = confirmed across 2+ sources with minor gaps or discrepancies. <strong>Medium</strong> = single-source data, conflicting information, or self-reported without independent verification. <strong>Low</strong> = estimated, inferred from indirect evidence, or based on outdated sources.</p>
+        <p style="margin:0">Commission and fee structures are the most volatile data points — several competitors changed pricing between 2019 and 2025 (notably ICT adding fees after claiming "no fees ever," and Cruise.com reducing Platinum pricing by 50%+). Promotional rates can differ from published rates. All data should be re-verified quarterly. All financial figures for private companies are self-reported and unaudited unless sourced from Travel Weekly's Power List (which requires third-party revenue verification).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="icon-yellow">◆</span> Persistent Data Gaps & Information Not Publicly Available</div>
+      <div class="methodology">
+        <p>Across all 14 competitors, several categories of information are consistently unavailable through public research and would require direct inquiry, mystery shopping, agent referral, or FDD purchase to obtain:</p>
+        <div class="gaps-grid">
+          <div>
+            <div class="gap-header">Universally Difficult to Obtain</div>
+            ${universalGaps.map(g => `<div class="gap-item"><span class="bullet">●</span>${esc(g)}</div>`).join('')}
+          </div>
+          <div>
+            <div class="gap-header">Competitor-Specific Gaps</div>
+            ${specificGaps.map(g => `<div class="gap-item gap-specific"><span class="bullet">●</span>${esc(g)}</div>`).join('')}
+          </div>
+        </div>
+        <div class="next-steps">
+          <div class="next-steps-title">Recommended Next Steps to Close Gaps</div>
+          <div class="next-steps-body">Purchase current Franchise Disclosure Documents for Dream Vacations and Cruise Planners (~$100–$250 each via franchise research services) for the most detailed financial and contractual data available. Conduct mystery-shopping recruitment calls with Nexion, TPI, Travel Edge, and Oasis to obtain fee schedules, E&O specifics, and contract terms shared during onboarding. Review Outside Agents' published IC agreement as a benchmark for "agent-friendly" contract language. Monitor Host Agency Reviews quarterly for updated review counts, new awards, and profile changes. Consider direct inquiry with ICT (E&O, contract terms) and Cruise.com (current agent satisfaction, growth trajectory) to fill the highest-priority remaining gaps.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="advantages-grid">
+      <div class="card">
+        <div class="section-title"><span class="icon-green">◆</span> Avoya's Competitive Advantages</div>
+        <div style="font-size:12px;line-height:1.7">
+          ${advantages.map(a => `<div class="adv-item"><span class="adv-check">✓</span>${esc(a)}</div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title"><span class="icon-red">◆</span> Avoya's Competitive Vulnerabilities</div>
+        <div style="font-size:12px;line-height:1.7">
+          ${vulnerabilities.map(v => `<div class="adv-item"><span class="adv-warn">!</span>${esc(v)}</div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ═══ INIT ═══ */
+render();
+</script>
+</body>
+</html>
